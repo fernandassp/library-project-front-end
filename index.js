@@ -224,23 +224,48 @@ document.addEventListener('DOMContentLoaded', function () {
             alert("ISBN is required.");
             return;
         }
-        if (isbn.length != 13) {
+        if (isbn.length != 13) { //  **
             alert("ISBN must be 13 characters long.");
             return;
         }
-        const availability = confirm("Is the book available? OK for Yes, Cancel for No.");
         const bookData = {
             title: title,
             author: author,
             isbn: isbn,
-            availability: availability
+            availability: true
         };
         addBook(bookData);
     });
 
     addUserBtn = document.getElementById("addUserBtn");
     addUserBtn.addEventListener('click', function () {
-        alert("Not implemented.");
+        const name = prompt("Enter user name:");
+        if (name === null || name.trim() === "") {
+            alert("Name is required.");
+            return;
+        }
+        const email = prompt("Enter user email:");
+        if (email === null || email.trim() === "") {
+            alert("Email is required.");
+            return;
+        }
+        const password = prompt("Enter user password:");
+        if (password === null || password.trim() === "") {
+            alert("Password is required.");
+            return;
+        }
+        const role = prompt("Enter user role:");
+        if (role === null || role.trim() === "") {
+            alert("Role is required.");
+            return;
+        }
+        const userData = {
+            name: name,
+            email: email,
+            password: password,
+            role: role
+        };
+        addUser(userData);
     });
 
     requestLoanBtn = document.getElementById("requestLoanBtn");
@@ -250,13 +275,11 @@ document.addEventListener('DOMContentLoaded', function () {
             alert("User ID is required.");
             return;
         }
-        // validar se user ID existe
         const bookId = prompt("Enter book ID:");
         if (bookId === null || bookId.trim() === "") {
             alert("Book ID is required.");
             return;
         }
-        // validar se book ID existe
         const loanData = {
             userId: userId,
             bookId: bookId
@@ -271,16 +294,40 @@ document.addEventListener('DOMContentLoaded', function () {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: JSON.stringify(bookData) // converter o objeto em JSON
+            body: JSON.stringify(bookData) 
         }).then(res => {
-            if (!res.ok) {
-                console.log('Erro ao adicionar livro:', res.status);
+           if (res.status == 400) {
+                alert('Dados informados inválidos.');
             }
             return res.json();
         }).then(function (response) {
-            alert('Livro adicionado com sucesso!');
-            window.location.reload();
+             if (response.status !== 400) {
+                alert('Livro adicionado com sucesso!');
+                window.location.reload();
+            }
         })
+    }
+
+    function addUser(userData) {
+        fetch(api + "/users", {
+            method: 'POST',
+            mode: 'cors',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(userData)
+        }).then(res => {
+            if (res.status == 400) {
+                alert('Dados informados inválidos.');
+            }
+            return res.json();
+        }).then(function (response) {
+            if (response.status !== 400) {
+                alert('Usuário adicionado com sucesso!');
+                window.location.reload();
+            }
+
+        });
     }
 
     function requestLoan(loanData) {
@@ -290,16 +337,28 @@ document.addEventListener('DOMContentLoaded', function () {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: JSON.stringify(loanData) 
+            body: JSON.stringify(loanData)
         }).then(res => {
-            if (!res.ok) {
-                console.log('Erro ao solicitar empréstimo:', res.status);
-            }
             return res.json();
         }).then(function (response) {
-            alert('Empréstimo solicitado com sucesso!');
-            window.location.reload();
-        })
+            if (response.status == "REQUESTED") {
+                alert('Empréstimo solicitado com sucesso!');
+                window.location.reload();
+            }
+            if (response.status == 400) {
+                alert('Dados informados inválidos.');
+            }
+
+            if (response.code == 400) {
+                alert('Livro indisponível para empréstimo no momento.');
+            }
+            else if (response.code == 404) {
+                alert('Usuário ou livro não encontrado.');
+            }
+
+        }).catch(function (error) {
+            alert("Erro ao solicitar empréstimo: " + error.message);
+        });
     }
 
     function approveLoan(loanId) {
@@ -471,10 +530,10 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         });
 
-        barraPesquisa.addEventListener('click', function (){
+        barraPesquisa.addEventListener('click', function () {
             const btnLimpar = document.createElement("button");
             btnLimpar.innerHTML = "Limpar Pesquisa";
-            btnLimpar.addEventListener('click', function(){
+            btnLimpar.addEventListener('click', function () {
                 limparPesquisa();
             });
             searchBox = document.getElementById("searchBox");
