@@ -1,0 +1,60 @@
+.book, .user, .loan{
+    margin: 20px;
+    line-height: 10px;
+}
+
+#contentBooks, #contentUsers, #contentLoans{
+    border: solid 1px #ccc;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.btn{
+    padding: 7px;
+    padding-left: 10px;
+    padding-right: 10px;
+    background-color: rgb(231, 143, 143);
+    border-radius: 30px;
+    margin-left: 15px;
+    margin-bottom: 20px;
+}
+
+.btn:hover{
+    background-color: rgb(240, 178, 178);
+}
+
+.btnApprove{
+    background-color: rgb(138, 238, 158);
+    padding: 7px;
+    padding-left: 10px;
+    padding-right: 10px;
+    border-radius: 30px;
+    margin-left: 15px;
+    margin-bottom: 20px;
+    border: none;
+}
+.btnWithdrawal{
+    background-color: rgb(123, 214, 236);
+    padding: 7px;
+    padding-left: 10px;
+    padding-right: 10px;
+    border-radius: 30px;
+    margin-left: 15px;
+    margin-bottom: 20px;
+    border: none;
+}
+.btnReturn{
+    background-color: rgb(255, 142, 208);
+    padding: 7px;
+    padding-left: 10px;
+    padding-right: 10px;
+    border-radius: 30px;
+    margin-left: 15px;
+    margin-bottom: 20px;
+    border: none;
+}
+
+#searchBox{
+    text-align: right ;
+    padding: 15px;
+}
